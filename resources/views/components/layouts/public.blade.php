@@ -1,6 +1,7 @@
 @php
-    $pageTitle = $title ?? config('app.name');
-    $pageDescription = $description ?? '';
+    $siteName = \App\Models\SiteSetting::get('site_title') ?: config('app.name');
+    $pageTitle = $title ?? \App\Models\SiteSetting::get('default_meta_title') ?? $siteName;
+    $pageDescription = $description ?? \App\Models\SiteSetting::get('default_meta_description') ?? '';
     $canonicalUrl = $canonical ?? url()->current();
     $ogType = $type ?? 'website';
 @endphp
@@ -14,7 +15,7 @@
     <meta name="description" content="{{ $pageDescription }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
 
-    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $pageDescription }}">

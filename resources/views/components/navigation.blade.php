@@ -1,4 +1,5 @@
 @php
+    $siteName = \App\Models\SiteSetting::get('site_title') ?: config('app.name');
     $navItems = [
         ['label' => 'Home', 'route' => 'home', 'active' => 'home'],
         ['label' => 'About', 'route' => 'about', 'active' => 'about'],
@@ -14,7 +15,7 @@
 <nav x-data="{ open: false }" aria-label="Primary" class="border-b border-neutral-200">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <a href="{{ route('home') }}" class="text-lg font-medium tracking-tight text-neutral-900">
-            {{ config('app.name') }}
+            {{ $siteName }}
         </a>
 
         <ul class="hidden gap-6 sm:flex">

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class SiteSetting extends Model
 {
@@ -14,7 +15,10 @@ class SiteSetting extends Model
 
     public static function get(string $key, mixed $default = null): mixed
     {
-        $setting = static::query()->where('key', $key)->first();
+        $setting = Cache::rememberForever(
+            "site_setting.{$key}",
+            fn () => static::query()->where('key', $key)->first()
+        );
 
         if (! $setting) {
             return $default;
@@ -37,5 +41,7 @@ class SiteSetting extends Model
                 'type' => $type,
             ]
         );
+
+        Cache::forget("site_setting.{$key}");
     }
 }

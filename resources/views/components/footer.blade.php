@@ -1,6 +1,8 @@
 @php
     $person = \App\Models\Person::owner();
     $externalProfiles = $person ? $person->externalProfiles()->visible()->ordered()->get() : collect();
+    $footerText = \App\Models\SiteSetting::get('footer_text');
+    $siteName = \App\Models\SiteSetting::get('site_title') ?: config('app.name');
 @endphp
 
 <footer class="border-t border-neutral-200">
@@ -19,6 +21,10 @@
             </div>
         @endif
 
-        <p>&copy; {{ now()->year }} {{ $person?->display_name ?? config('app.name') }}</p>
+        <p>&copy; {{ now()->year }} {{ $person?->display_name ?? $siteName }}</p>
+
+        @if ($footerText)
+            <p class="mt-1">{{ $footerText }}</p>
+        @endif
     </div>
 </footer>
