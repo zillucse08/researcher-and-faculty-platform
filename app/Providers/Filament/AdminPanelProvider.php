@@ -28,6 +28,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->brandName(config('app.name'))
             ->login()
+            ->passwordReset()
+            ->profile()
             ->colors([
                 'primary' => Color::Slate,
             ])

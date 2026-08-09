@@ -62,4 +62,16 @@ class AdminPanelTest extends TestCase
 
         $this->get('/admin/education/create')->assertOk();
     }
+
+    public function test_guest_can_view_password_reset_request_page(): void
+    {
+        $this->get('/admin/password-reset/request')->assertOk();
+    }
+
+    public function test_authenticated_admin_can_view_their_own_account_profile_page(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/admin/profile')->assertOk();
+    }
 }
