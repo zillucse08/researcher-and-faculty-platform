@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\Auth\EditProfile;
 use App\Models\User;
-use Filament\Pages\Auth\EditProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
@@ -102,5 +102,20 @@ class AccountProfileTest extends TestCase
 
         $user->refresh();
         $this->assertTrue(Hash::check('keep-this-password', $user->password));
+    }
+
+    public function test_profile_page_shows_profile_and_password_tabs_within_the_panel_layout(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $response = $this->get('/admin/profile');
+
+        $response->assertOk();
+        $response->assertSee('Profile');
+        $response->assertSee('Password');
+        // The full panel layout renders the sidebar navigation; the
+        // standalone "simple" auth layout (used by login/password-reset)
+        // does not.
+        $response->assertSee('fi-sidebar', false);
     }
 }

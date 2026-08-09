@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EditProfile;
+use App\Models\SiteSetting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -26,10 +28,10 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->brandName(config('app.name'))
+            ->brandName(fn () => SiteSetting::get('site_title') ?: config('app.name'))
             ->login()
             ->passwordReset()
-            ->profile()
+            ->profile(EditProfile::class, isSimple: false)
             ->darkMode(false)
             ->colors([
                 'primary' => Color::Slate,
