@@ -40,7 +40,7 @@
 
                 <div class="mt-4 flex flex-wrap gap-4">
                     @if ($person->cv)
-                        <a href="{{ $person->cv->url }}" class="text-sm font-medium text-neutral-900 underline" target="_blank" rel="noopener">
+                        <a href="{{ route('cv.show') }}" class="text-sm font-medium text-neutral-900 underline">
                             View CV
                         </a>
                     @endif

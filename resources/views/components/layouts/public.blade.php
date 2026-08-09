@@ -10,22 +10,21 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex h-full flex-col bg-white text-neutral-900">
-    <header class="border-b border-neutral-200">
-        <div class="mx-auto max-w-5xl px-6 py-4">
-            <a href="{{ url('/') }}" class="text-lg font-medium tracking-tight">
-                {{ config('app.name') }}
-            </a>
-        </div>
+    <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-white"
+    >
+        Skip to main content
+    </a>
+
+    <header>
+        <x-navigation />
     </header>
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
+    <main id="main-content" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
         {{ $slot }}
     </main>
 
-    <footer class="border-t border-neutral-200">
-        <div class="mx-auto max-w-5xl px-6 py-6 text-sm text-neutral-500">
-            &copy; {{ now()->year }} {{ config('app.name') }}
-        </div>
-    </footer>
+    <x-footer />
 </body>
 </html>

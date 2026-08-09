@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\CvController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PublicationController;
@@ -9,6 +11,8 @@ use App\Http\Controllers\TeachingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 Route::get('/publications', [PublicationController::class, 'index'])->name('publications.index');
 Route::get('/publications/{publication:slug}', [PublicationController::class, 'show'])->name('publications.show');
@@ -23,3 +27,5 @@ Route::get('/activities', [ActivityController::class, 'index'])->name('activitie
 
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{post:slug}', [NewsController::class, 'show'])->name('news.show');
+
+Route::get('/cv', [CvController::class, 'show'])->name('cv.show');
