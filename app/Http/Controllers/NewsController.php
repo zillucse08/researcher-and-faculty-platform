@@ -17,6 +17,7 @@ class NewsController extends Controller
         $posts = NewsPost::query()
             ->published()
             ->where('person_id', $person?->id)
+            ->with('featuredImage')
             ->orderByDesc('published_at')
             ->paginate(10);
 

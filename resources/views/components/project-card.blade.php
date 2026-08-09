@@ -1,9 +1,9 @@
 @props(['project'])
 
-<article class="border-b border-neutral-200 py-6 first:pt-0 last:border-b-0">
+<article class="-mx-3 border-b border-neutral-200 px-3 py-6 transition-colors first:pt-0 last:border-b-0 hover:bg-neutral-50">
     <div class="flex items-start justify-between gap-4">
         <h3 class="text-lg font-medium text-neutral-900">
-            <a href="{{ route('research.projects.show', $project) }}" class="hover:underline">
+            <a href="{{ route('research.projects.show', $project) }}" class="hover:text-accent hover:underline">
                 {{ $project->title }}
             </a>
         </h3>

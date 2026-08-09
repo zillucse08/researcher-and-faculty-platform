@@ -1,5 +1,5 @@
 <x-layouts.public title="Teaching">
-    <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">Teaching</h1>
+    <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">Teaching</h1>
 
     @if ($currentCourses->isNotEmpty())
         <section class="mt-8">

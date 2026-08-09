@@ -10,4 +10,10 @@
             &middot; {{ $award->year }}
         @endif
     </p>
+
+    @if ($award->external_url)
+        <a href="{{ $award->external_url }}" class="mt-1 inline-block text-sm text-accent underline" target="_blank" rel="noopener">
+            Learn more
+        </a>
+    @endif
 </div>

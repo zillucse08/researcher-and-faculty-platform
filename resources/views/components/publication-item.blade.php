@@ -1,9 +1,9 @@
 @props(['publication'])
 
-<article class="border-b border-neutral-200 py-6 first:pt-0 last:border-b-0">
+<article class="-mx-3 border-b border-neutral-200 px-3 py-6 transition-colors first:pt-0 last:border-b-0 hover:bg-neutral-50">
     <div class="flex items-start justify-between gap-4">
         <h3 class="text-lg font-medium text-neutral-900">
-            <a href="{{ route('publications.show', $publication) }}" class="hover:underline">
+            <a href="{{ route('publications.show', $publication) }}" class="hover:text-accent hover:underline">
                 {{ $publication->title }}
             </a>
         </h3>
@@ -34,17 +34,17 @@
 
     <div class="mt-2 flex flex-wrap gap-3 text-sm">
         @if ($publication->doi)
-            <a href="https://doi.org/{{ $publication->doi }}" class="text-neutral-700 underline" target="_blank" rel="noopener">
+            <a href="https://doi.org/{{ $publication->doi }}" class="text-accent underline" target="_blank" rel="noopener">
                 DOI
             </a>
         @endif
         @if ($publication->pdf)
-            <a href="{{ $publication->pdf->url }}" class="text-neutral-700 underline" target="_blank" rel="noopener">
+            <a href="{{ $publication->pdf->url }}" class="text-accent underline" target="_blank" rel="noopener">
                 PDF
             </a>
         @endif
         @if ($publication->external_url)
-            <a href="{{ $publication->external_url }}" class="text-neutral-700 underline" target="_blank" rel="noopener">
+            <a href="{{ $publication->external_url }}" class="text-accent underline" target="_blank" rel="noopener">
                 External link
             </a>
         @endif

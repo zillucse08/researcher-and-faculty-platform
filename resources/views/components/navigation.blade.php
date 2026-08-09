@@ -24,7 +24,7 @@
                     <a
                         href="{{ route($item['route']) }}"
                         @if (request()->routeIs($item['active'])) aria-current="page" @endif
-                        class="text-sm text-neutral-600 hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-neutral-900"
+                        class="text-sm text-neutral-600 hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-accent"
                     >
                         {{ $item['label'] }}
                     </a>
@@ -37,7 +37,7 @@
             @click="open = !open"
             :aria-expanded="open.toString()"
             aria-controls="mobile-navigation"
-            class="rounded p-2 text-neutral-700 sm:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+            class="rounded p-2 text-neutral-700 sm:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
             <span class="sr-only">Toggle navigation menu</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

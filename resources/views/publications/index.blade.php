@@ -1,29 +1,43 @@
 <x-layouts.public title="Publications">
-    <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">Publications</h1>
+    <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">Publications</h1>
 
     <form method="GET" action="{{ route('publications.index') }}" class="mt-6 flex flex-wrap items-end gap-4">
         <div>
             <label for="type" class="block text-sm text-neutral-600">Type</label>
-            <select id="type" name="type" class="mt-1 rounded border border-neutral-300 py-1.5 pl-2 pr-8 text-sm">
-                <option value="">All types</option>
-                @foreach ($types as $type)
-                    <option value="{{ $type->value }}" @selected(($filters['type'] ?? null) === $type->value)>
-                        {{ $type->getLabel() }}
-                    </option>
-                @endforeach
-            </select>
+            <div class="relative mt-1">
+                <select
+                    id="type"
+                    name="type"
+                    class="w-full appearance-none rounded-md border border-neutral-300 bg-white py-1.5 pl-3 pr-9 text-sm text-neutral-900 focus:border-accent"
+                >
+                    <option value="">All types</option>
+                    @foreach ($types as $type)
+                        <option value="{{ $type->value }}" @selected(($filters['type'] ?? null) === $type->value)>
+                            {{ $type->getLabel() }}
+                        </option>
+                    @endforeach
+                </select>
+                <x-chevron-down class="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+            </div>
         </div>
 
         <div>
             <label for="year" class="block text-sm text-neutral-600">Year</label>
-            <select id="year" name="year" class="mt-1 rounded border border-neutral-300 py-1.5 pl-2 pr-8 text-sm">
-                <option value="">All years</option>
-                @foreach ($availableYears as $year)
-                    <option value="{{ $year }}" @selected((string) ($filters['year'] ?? '') === (string) $year)>
-                        {{ $year }}
-                    </option>
-                @endforeach
-            </select>
+            <div class="relative mt-1">
+                <select
+                    id="year"
+                    name="year"
+                    class="w-full appearance-none rounded-md border border-neutral-300 bg-white py-1.5 pl-3 pr-9 text-sm text-neutral-900 focus:border-accent"
+                >
+                    <option value="">All years</option>
+                    @foreach ($availableYears as $year)
+                        <option value="{{ $year }}" @selected((string) ($filters['year'] ?? '') === (string) $year)>
+                            {{ $year }}
+                        </option>
+                    @endforeach
+                </select>
+                <x-chevron-down class="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+            </div>
         </div>
 
         <div>
@@ -33,11 +47,11 @@
                 id="search"
                 name="search"
                 value="{{ $filters['search'] ?? '' }}"
-                class="mt-1 rounded border border-neutral-300 px-2 py-1.5 text-sm"
+                class="mt-1 rounded-md border border-neutral-300 px-3 py-1.5 text-sm text-neutral-900 focus:border-accent"
             >
         </div>
 
-        <button type="submit" class="rounded border border-neutral-900 bg-neutral-900 px-4 py-1.5 text-sm text-white">
+        <button type="submit" class="rounded-md border border-accent bg-accent px-4 py-1.5 text-sm font-medium text-white hover:bg-accent-hover">
             Apply filters
         </button>
 

@@ -3,7 +3,7 @@
         &larr; Research
     </a>
 
-    <h1 class="mt-4 text-2xl font-semibold tracking-tight text-neutral-900">Research Projects</h1>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight text-neutral-900">Research Projects</h1>
 
     <div class="mt-8">
         @forelse ($projects as $project)

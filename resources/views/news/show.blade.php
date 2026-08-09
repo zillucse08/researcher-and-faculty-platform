@@ -18,7 +18,7 @@
             @endif
         </p>
 
-        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-neutral-900">
+        <h1 class="mt-1 text-3xl font-semibold tracking-tight text-neutral-900">
             {{ $post->title }}
         </h1>
 
@@ -26,7 +26,7 @@
             <img
                 src="{{ $post->featuredImage->url }}"
                 alt="{{ $post->featuredImage->alt_text ?: $post->title }}"
-                class="mt-6 w-full rounded"
+                class="mt-6 aspect-[16/9] w-full rounded-md object-cover"
             >
         @endif
 

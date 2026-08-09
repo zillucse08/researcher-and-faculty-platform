@@ -25,7 +25,7 @@
     @endif
 
     @if ($course->resource_url)
-        <a href="{{ $course->resource_url }}" class="mt-2 inline-block text-sm text-neutral-700 underline" target="_blank" rel="noopener">
+        <a href="{{ $course->resource_url }}" class="mt-2 inline-block text-sm text-accent underline" target="_blank" rel="noopener">
             Course resources
         </a>
     @endif

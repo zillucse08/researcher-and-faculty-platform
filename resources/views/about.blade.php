@@ -1,5 +1,5 @@
 <x-layouts.public title="About">
-    <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">About</h1>
+    <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">About</h1>
 
     @if (! $person)
         <p class="mt-8 text-neutral-500">This site profile has not been configured yet.</p>

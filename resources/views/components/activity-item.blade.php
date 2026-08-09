@@ -21,4 +21,10 @@
     @if ($activity->description)
         <p class="mt-2 text-sm text-neutral-700">{{ $activity->description }}</p>
     @endif
+
+    @if ($activity->external_url)
+        <a href="{{ $activity->external_url }}" class="mt-2 inline-block text-sm text-accent underline" target="_blank" rel="noopener">
+            Learn more
+        </a>
+    @endif
 </div>

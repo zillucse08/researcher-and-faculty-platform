@@ -1,5 +1,5 @@
 <x-layouts.public title="News">
-    <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">News</h1>
+    <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">News</h1>
 
     <div class="mt-8">
         @forelse ($posts as $post)

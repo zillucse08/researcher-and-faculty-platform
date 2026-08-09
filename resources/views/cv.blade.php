@@ -1,12 +1,12 @@
 <x-layouts.public title="CV">
     <div class="flex items-baseline justify-between">
-        <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">Curriculum Vitae</h1>
+        <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">Curriculum Vitae</h1>
 
         @if ($person?->cv)
             <a
                 href="{{ $person->cv->url }}"
                 download
-                class="rounded border border-neutral-900 bg-neutral-900 px-4 py-1.5 text-sm text-white"
+                class="rounded-md border border-accent bg-accent px-4 py-1.5 text-sm font-medium text-white hover:bg-accent-hover"
             >
                 Download CV
             </a>

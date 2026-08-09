@@ -12,7 +12,7 @@
     <article class="mt-6">
         <p class="text-sm text-neutral-500">{{ $publication->publication_type->getLabel() }}</p>
 
-        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-neutral-900">
+        <h1 class="mt-1 text-3xl font-semibold tracking-tight text-neutral-900">
             {{ $publication->title }}
         </h1>
 

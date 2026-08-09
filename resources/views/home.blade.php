@@ -17,22 +17,22 @@
         </div>
     @else
         {{-- Hero --}}
-        <section class="flex flex-col gap-6 sm:flex-row sm:items-start">
+        <section class="flex flex-col gap-8 sm:flex-row sm:items-start">
             @if ($person->profilePhoto)
                 <img
                     src="{{ $person->profilePhoto->url }}"
                     alt="{{ $person->profilePhoto->alt_text ?: $person->display_name }}"
-                    class="h-32 w-32 rounded-full object-cover"
+                    class="h-36 w-36 shrink-0 rounded-full object-cover"
                 >
             @endif
 
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">
+                <h1 class="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
                     {{ $person->display_name }}
                 </h1>
 
                 @if ($person->professional_title)
-                    <p class="mt-1 text-neutral-700">{{ $person->professional_title }}</p>
+                    <p class="mt-2 text-lg text-neutral-700">{{ $person->professional_title }}</p>
                 @endif
 
                 @if ($primaryAffiliation)
@@ -42,12 +42,12 @@
                 @endif
 
                 @if ($person->headline)
-                    <p class="mt-3 text-neutral-600">{{ $person->headline }}</p>
+                    <p class="mt-3 leading-relaxed text-neutral-600">{{ $person->headline }}</p>
                 @endif
 
                 <div class="mt-4 flex flex-wrap gap-4">
                     @if ($person->cv)
-                        <a href="{{ route('cv.show') }}" class="text-sm font-medium text-neutral-900 underline">
+                        <a href="{{ route('cv.show') }}" class="text-sm font-medium text-accent underline">
                             View CV
                         </a>
                     @endif
