@@ -32,6 +32,7 @@ class SitemapController extends Controller
             ['loc' => route('publications.index')],
             ['loc' => route('news.index')],
             ['loc' => route('cv.show')],
+            ['loc' => route('contact')],
         ];
 
         if ($person) {

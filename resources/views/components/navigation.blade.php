@@ -32,18 +32,27 @@
             @endforeach
         </ul>
 
-        <button
-            type="button"
-            @click="open = !open"
-            :aria-expanded="open.toString()"
-            aria-controls="mobile-navigation"
-            class="rounded p-2 text-neutral-700 sm:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-            <span class="sr-only">Toggle navigation menu</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-        </button>
+        <div class="flex items-center gap-3">
+            <a
+                href="{{ route('contact') }}"
+                class="hidden rounded-md border border-accent px-4 py-1.5 text-sm font-medium text-accent hover:bg-accent hover:text-white sm:inline-block"
+            >
+                Contact
+            </a>
+
+            <button
+                type="button"
+                @click="open = !open"
+                :aria-expanded="open.toString()"
+                aria-controls="mobile-navigation"
+                class="rounded p-2 text-neutral-700 sm:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+                <span class="sr-only">Toggle navigation menu</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
     </div>
 
     <div id="mobile-navigation" x-show="open" x-cloak class="border-t border-neutral-200 sm:hidden">
@@ -53,12 +62,21 @@
                     <a
                         href="{{ route($item['route']) }}"
                         @if (request()->routeIs($item['active'])) aria-current="page" @endif
-                        class="block py-2 text-sm text-neutral-600 hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-neutral-900"
+                        class="block py-2 text-sm text-neutral-600 hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-accent"
                     >
                         {{ $item['label'] }}
                     </a>
                 </li>
             @endforeach
+            <li>
+                <a
+                    href="{{ route('contact') }}"
+                    @if (request()->routeIs('contact')) aria-current="page" @endif
+                    class="block py-2 text-sm font-medium text-accent aria-[current=page]:underline"
+                >
+                    Contact
+                </a>
+            </li>
         </ul>
     </div>
 </nav>
