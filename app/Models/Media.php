@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
 {
@@ -33,8 +32,15 @@ class Media extends Model
         return trim($this->directory.'/'.$this->file_name, '/');
     }
 
+    /**
+     * Routed through MediaController rather than the disk's own URL so the
+     * request always reaches Laravel (needed to attach an
+     * Access-Control-Allow-Origin header -- see MediaController) and so
+     * public URLs stay stable if the underlying disk ever changes (e.g. to
+     * S3).
+     */
     public function getUrlAttribute(): string
     {
-        return Storage::disk($this->disk)->url($this->path);
+        return route('media.show', $this);
     }
 }

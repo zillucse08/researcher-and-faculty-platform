@@ -30,6 +30,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName(fn () => SiteSetting::get('site_title') ?: config('app.name'))
+            ->brandLogo(fn () => asset('assets/img/logo.png'))
+            ->brandLogoHeight('2rem')
             ->login()
             ->passwordReset()
             ->profile(EditProfile::class, isSimple: false)
@@ -45,7 +47,6 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 Widgets\AccountWidget::class,
-                Widgets\FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

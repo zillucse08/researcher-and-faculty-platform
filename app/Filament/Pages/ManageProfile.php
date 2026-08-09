@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Concerns\HandlesMediaUploads;
+use App\Filament\Support\FilamentMediaResolver;
 use App\Models\Person;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
@@ -110,14 +111,14 @@ class ManageProfile extends Page implements HasForms
                             ->maxSize(5120)
                             ->disk('public')
                             ->directory('people')
-                            ->fetchFileInformation(false),
+                            ->getUploadedFileUsing(FilamentMediaResolver::resolve(...)),
                         FileUpload::make('cv_path')
                             ->label('CV')
                             ->acceptedFileTypes(['application/pdf'])
                             ->maxSize(10240)
                             ->disk('public')
                             ->directory('cv')
-                            ->fetchFileInformation(false),
+                            ->getUploadedFileUsing(FilamentMediaResolver::resolve(...)),
                     ])
                     ->columns(2),
             ])

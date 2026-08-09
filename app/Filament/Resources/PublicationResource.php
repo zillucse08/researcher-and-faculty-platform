@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Enums\ContentStatus;
 use App\Enums\PublicationType;
 use App\Filament\Resources\PublicationResource\Pages;
+use App\Filament\Support\FilamentMediaResolver;
 use App\Models\Author;
 use App\Models\Person;
 use App\Models\Publication;
@@ -129,7 +130,7 @@ class PublicationResource extends Resource
                             ->maxSize(10240)
                             ->disk('public')
                             ->directory('publications')
-                            ->fetchFileInformation(false),
+                            ->getUploadedFileUsing(FilamentMediaResolver::resolve(...)),
                         Textarea::make('citation_text')
                             ->rows(3)
                             ->columnSpanFull(),

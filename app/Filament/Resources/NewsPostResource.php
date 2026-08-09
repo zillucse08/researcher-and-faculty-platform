@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\ContentStatus;
 use App\Filament\Resources\NewsPostResource\Pages;
+use App\Filament\Support\FilamentMediaResolver;
 use App\Models\NewsPost;
 use App\Models\Person;
 use Filament\Forms\Components\DateTimePicker;
@@ -66,7 +67,7 @@ class NewsPostResource extends Resource
                             ->maxSize(5120)
                             ->disk('public')
                             ->directory('news')
-                            ->fetchFileInformation(false),
+                            ->getUploadedFileUsing(FilamentMediaResolver::resolve(...)),
                     ]),
 
                 Section::make('Publishing Options')
