@@ -4,13 +4,20 @@ namespace App\Models;
 
 use App\Enums\ProjectStatus;
 use App\Models\Concerns\HasSlug;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class ResearchProject extends Model
 {
+    use HasFactory;
     use HasSlug;
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 
     protected $fillable = [
         'person_id',
