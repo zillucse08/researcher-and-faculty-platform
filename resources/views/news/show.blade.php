@@ -1,4 +1,11 @@
-<x-layouts.public :title="$post->meta_title ?: $post->title" :description="$post->meta_description ?: $post->excerpt">
+<x-layouts.public
+    :title="$post->meta_title ?: $post->title"
+    :description="$post->meta_description ?: $post->excerpt"
+    :image="$post->featuredImage?->url"
+    type="article"
+>
+    <x-structured-data :schema="$newsSchema" />
+
     <a href="{{ route('news.index') }}" class="text-sm text-neutral-500 underline">
         &larr; All news
     </a>

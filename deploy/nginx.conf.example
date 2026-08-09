@@ -1,0 +1,49 @@
+# Example Nginx server block for this application.
+# Adjust server_name, TLS certificate paths, and the PHP-FPM socket/port
+# for your environment before use.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com www.example.com;
+
+    root /var/www/researcher-and-faculty-platform/public;
+    index index.php;
+
+    # Uploads: keep in sync with the FileUpload maxSize() values in
+    # app/Filament/Resources/*Resource.php and app/Filament/Pages/ManageProfile.php
+    # (currently up to 10MB for PDFs/CVs). php.ini's upload_max_filesize and
+    # post_max_size must independently allow the same size.
+    client_max_body_size 12m;
+
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    # Never serve dotfiles (.env, .git, etc.) or the raw storage/vendor trees.
+    location ~ /\. {
+        deny all;
+    }
+
+    location ~ ^/(storage|vendor|\.env) {
+        deny all;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    access_log /var/log/nginx/researcher-platform-access.log;
+    error_log  /var/log/nginx/researcher-platform-error.log;
+}
+
+# Once TLS is configured (e.g. via certbot), add a second server block on
+# :443 with ssl_certificate/ssl_certificate_key, and redirect the :80
+# block above to https instead of serving content directly.

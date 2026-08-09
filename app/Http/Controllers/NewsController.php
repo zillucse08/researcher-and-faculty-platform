@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ContentStatus;
 use App\Models\NewsPost;
 use App\Models\Person;
+use App\Support\StructuredData;
 use Illuminate\View\View;
 
 class NewsController extends Controller
@@ -28,8 +29,11 @@ class NewsController extends Controller
     {
         abort_unless($post->status === ContentStatus::Published, 404);
 
+        $post->load('featuredImage');
+
         return view('news.show', [
             'post' => $post,
+            'newsSchema' => StructuredData::newsArticle($post),
         ]);
     }
 }

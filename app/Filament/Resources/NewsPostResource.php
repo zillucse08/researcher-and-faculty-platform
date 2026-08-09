@@ -63,6 +63,7 @@ class NewsPostResource extends Resource
                             ->label('Featured image')
                             ->image()
                             ->imageEditor()
+                            ->maxSize(5120)
                             ->disk('public')
                             ->directory('news'),
                     ]),

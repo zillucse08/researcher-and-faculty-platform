@@ -107,11 +107,13 @@ class ManageProfile extends Page implements HasForms
                             ->label('Profile photo')
                             ->image()
                             ->imageEditor()
+                            ->maxSize(5120)
                             ->disk('public')
                             ->directory('people'),
                         FileUpload::make('cv_path')
                             ->label('CV')
                             ->acceptedFileTypes(['application/pdf'])
+                            ->maxSize(10240)
                             ->disk('public')
                             ->directory('cv'),
                     ])

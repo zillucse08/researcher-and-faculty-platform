@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Person;
+use App\Support\StructuredData;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -21,6 +22,7 @@ class HomeController extends Controller
                 'featuredAwards' => collect(),
                 'latestNews' => collect(),
                 'externalProfiles' => collect(),
+                'personSchema' => null,
             ]);
         }
 
@@ -33,6 +35,7 @@ class HomeController extends Controller
             'featuredAwards' => $person->awards()->featured()->ordered()->limit(4)->get(),
             'latestNews' => $person->newsPosts()->published()->orderByDesc('published_at')->limit(3)->get(),
             'externalProfiles' => $person->externalProfiles()->visible()->ordered()->get(),
+            'personSchema' => StructuredData::person($person),
         ]);
     }
 }

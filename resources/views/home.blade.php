@@ -1,4 +1,11 @@
-<x-layouts.public>
+<x-layouts.public
+    :description="$person?->headline ?: $person?->short_bio"
+    :image="$person?->profilePhoto?->url"
+>
+    @if ($personSchema)
+        <x-structured-data :schema="$personSchema" />
+    @endif
+
     @if (! $person)
         <div class="max-w-2xl">
             <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">

@@ -6,6 +6,7 @@ use App\Enums\ContentStatus;
 use App\Enums\PublicationType;
 use App\Models\Person;
 use App\Models\Publication;
+use App\Support\StructuredData;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -65,6 +66,7 @@ class PublicationController extends Controller
 
         return view('publications.show', [
             'publication' => $publication,
+            'publicationSchema' => StructuredData::scholarlyArticle($publication),
         ]);
     }
 }

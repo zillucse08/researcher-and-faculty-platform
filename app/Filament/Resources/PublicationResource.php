@@ -126,6 +126,7 @@ class PublicationResource extends Resource
                         FileUpload::make('pdf_path')
                             ->label('PDF')
                             ->acceptedFileTypes(['application/pdf'])
+                            ->maxSize(10240)
                             ->disk('public')
                             ->directory('publications'),
                         Textarea::make('citation_text')

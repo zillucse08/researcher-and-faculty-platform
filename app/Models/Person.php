@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 class Person extends Model
 {
@@ -109,10 +110,12 @@ class Person extends Model
 
     /**
      * V1 targets a single academic owner. This returns that person without
-     * forcing every admin form to expose a person picker.
+     * forcing every admin form to expose a person picker. Cached since it's
+     * looked up on nearly every public page request; PersonObserver clears
+     * the cache on any save/delete.
      */
     public static function owner(): ?self
     {
-        return static::query()->oldest('id')->first();
+        return Cache::rememberForever('site.owner', fn () => static::query()->oldest('id')->first());
     }
 }

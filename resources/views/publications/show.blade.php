@@ -1,4 +1,10 @@
-<x-layouts.public :title="$publication->meta_title ?: $publication->title" :description="$publication->meta_description ?: $publication->abstract">
+<x-layouts.public
+    :title="$publication->meta_title ?: $publication->title"
+    :description="$publication->meta_description ?: $publication->abstract"
+    type="article"
+>
+    <x-structured-data :schema="$publicationSchema" />
+
     <a href="{{ route('publications.index') }}" class="text-sm text-neutral-500 underline">
         &larr; All publications
     </a>
