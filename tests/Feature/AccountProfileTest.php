@@ -1,0 +1,106 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Filament\Pages\Auth\EditProfile;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class AccountProfileTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_can_update_their_name_and_email(): void
+    {
+        $user = User::factory()->create([
+            'name' => 'Original Name',
+            'email' => 'original@example.test',
+        ]);
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => 'Updated Name',
+                'email' => 'updated@example.test',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $user->refresh();
+        $this->assertSame('Updated Name', $user->name);
+        $this->assertSame('updated@example.test', $user->email);
+    }
+
+    public function test_admin_can_change_their_password(): void
+    {
+        $user = User::factory()->create(['password' => Hash::make('old-password-123')]);
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => $user->name,
+                'email' => $user->email,
+                'password' => 'brand-new-password-456',
+                'passwordConfirmation' => 'brand-new-password-456',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $user->refresh();
+        $this->assertTrue(Hash::check('brand-new-password-456', $user->password));
+        $this->assertFalse(Hash::check('old-password-123', $user->password));
+    }
+
+    public function test_password_confirmation_must_match(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => $user->name,
+                'email' => $user->email,
+                'password' => 'brand-new-password-456',
+                'passwordConfirmation' => 'does-not-match',
+            ])
+            ->call('save')
+            ->assertHasFormErrors(['password']);
+    }
+
+    public function test_email_must_be_unique_across_admin_accounts(): void
+    {
+        User::factory()->create(['email' => 'taken@example.test']);
+        $user = User::factory()->create(['email' => 'mine@example.test']);
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => $user->name,
+                'email' => 'taken@example.test',
+            ])
+            ->call('save')
+            ->assertHasFormErrors(['email']);
+    }
+
+    public function test_leaving_password_blank_keeps_the_existing_password(): void
+    {
+        $user = User::factory()->create(['password' => Hash::make('keep-this-password')]);
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => 'Renamed Only',
+                'email' => $user->email,
+                'password' => '',
+                'passwordConfirmation' => '',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $user->refresh();
+        $this->assertTrue(Hash::check('keep-this-password', $user->password));
+    }
+}
