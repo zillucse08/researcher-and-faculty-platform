@@ -30,6 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->profile()
+            ->darkMode(false)
             ->colors([
                 'primary' => Color::Slate,
             ])
