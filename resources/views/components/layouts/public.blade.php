@@ -42,11 +42,11 @@
         Skip to main content
     </a>
 
-    <header>
+    <header class="sticky top-0 z-50">
         <x-navigation />
     </header>
 
-    <main id="main-content" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
+    <main id="main-content" class="mx-auto w-full max-w-7xl flex-1 px-6 py-12 sm:py-16 lg:px-8">
         {{ $slot }}
     </main>
 

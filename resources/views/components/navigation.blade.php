@@ -12,19 +12,19 @@
     ];
 @endphp
 
-<nav x-data="{ open: false }" aria-label="Primary" class="border-b border-neutral-200">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="{{ route('home') }}" class="flex items-center">
-            <img src="{{ asset('assets/img/logo.png') }}" alt="{{ $siteName }}" class="h-8 w-auto">
+<nav x-data="{ open: false }" aria-label="Primary" class="border-b border-neutral-200 bg-white/95 shadow-sm backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 lg:px-8">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center">
+            <img src="{{ asset('assets/img/logo.png') }}" alt="{{ $siteName }}" class="h-10 w-auto lg:h-12">
         </a>
 
-        <ul class="hidden gap-6 sm:flex">
+        <ul class="hidden items-center gap-5 lg:flex">
             @foreach ($navItems as $item)
                 <li>
                     <a
                         href="{{ route($item['route']) }}"
                         @if (request()->routeIs($item['active'])) aria-current="page" @endif
-                        class="border-b-2 border-transparent pb-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 aria-[current=page]:border-accent aria-[current=page]:text-accent"
+                        class="relative block py-2 text-sm font-medium text-neutral-600 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-200 hover:text-accent hover:after:scale-x-100 aria-[current=page]:text-accent aria-[current=page]:after:scale-x-100"
                     >
                         {{ $item['label'] }}
                     </a>
@@ -35,7 +35,7 @@
         <div class="flex items-center gap-3">
             <a
                 href="{{ route('contact') }}"
-                class="hidden items-center gap-1.5 rounded-full bg-accent px-5 py-2 text-sm font-medium text-white hover:bg-accent-hover sm:inline-flex"
+                class="hidden shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-accent-hover sm:inline-flex"
             >
                 Contact
                 <x-heroicon-s-paper-airplane class="h-4 w-4 -rotate-45" />
@@ -46,7 +46,7 @@
                 @click="open = !open"
                 :aria-expanded="open.toString()"
                 aria-controls="mobile-navigation"
-                class="rounded p-2 text-neutral-700 sm:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                class="rounded p-2 text-neutral-700 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
                 <span class="sr-only">Toggle navigation menu</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -56,14 +56,14 @@
         </div>
     </div>
 
-    <div id="mobile-navigation" x-show="open" x-cloak class="border-t border-neutral-200 sm:hidden">
+    <div id="mobile-navigation" x-show="open" x-cloak class="border-t border-neutral-200 lg:hidden">
         <ul class="flex flex-col gap-1 px-6 py-4">
             @foreach ($navItems as $item)
                 <li>
                     <a
                         href="{{ route($item['route']) }}"
                         @if (request()->routeIs($item['active'])) aria-current="page" @endif
-                        class="block py-2 text-sm text-neutral-600 hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-accent"
+                    class="block rounded-lg px-3 py-2.5 text-sm text-neutral-600 hover:bg-accent/5 hover:text-accent aria-[current=page]:bg-accent/5 aria-[current=page]:font-medium aria-[current=page]:text-accent"
                     >
                         {{ $item['label'] }}
                     </a>
@@ -73,7 +73,7 @@
                 <a
                     href="{{ route('contact') }}"
                     @if (request()->routeIs('contact')) aria-current="page" @endif
-                    class="block py-2 text-sm font-medium text-accent aria-[current=page]:underline"
+                    class="block rounded-lg px-3 py-2.5 text-sm font-medium text-accent hover:bg-accent/5 aria-[current=page]:bg-accent/5"
                 >
                     Contact
                 </a>
