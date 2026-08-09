@@ -128,7 +128,8 @@ class PublicationResource extends Resource
                             ->acceptedFileTypes(['application/pdf'])
                             ->maxSize(10240)
                             ->disk('public')
-                            ->directory('publications'),
+                            ->directory('publications')
+                            ->fetchFileInformation(false),
                         Textarea::make('citation_text')
                             ->rows(3)
                             ->columnSpanFull(),

@@ -65,7 +65,8 @@ class NewsPostResource extends Resource
                             ->imageEditor()
                             ->maxSize(5120)
                             ->disk('public')
-                            ->directory('news'),
+                            ->directory('news')
+                            ->fetchFileInformation(false),
                     ]),
 
                 Section::make('Publishing Options')

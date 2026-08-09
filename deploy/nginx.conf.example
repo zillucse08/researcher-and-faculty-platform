@@ -22,13 +22,20 @@ server {
         try_files $uri $uri/ /index.php?$query_string;
     }
 
-    # Never serve dotfiles (.env, .git, etc.) or the raw storage/vendor trees.
+    # Never serve dotfiles (.env, .git, etc.). Root is already public/, so
+    # /vendor is not reachable at all; do NOT block /storage here -- it's
+    # the storage:link symlink to storage/app/public and is meant to be
+    # publicly readable (profile photos, CVs, publication PDFs, ...).
     location ~ /\. {
         deny all;
     }
 
-    location ~ ^/(storage|vendor|\.env) {
-        deny all;
+    # Filament's file previews for already-uploaded files fetch them in
+    # explicit CORS mode even though they're same-origin -- without this
+    # header the browser blocks the request outright (seen as a stuck
+    # "Waiting for size" spinner with a console CORS error).
+    location ^~ /storage/ {
+        add_header 'Access-Control-Allow-Origin' '*' always;
     }
 
     location ~ \.php$ {
