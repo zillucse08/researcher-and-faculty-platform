@@ -1,58 +1,133 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Researcher & Faculty Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-quality personal academic website for professors, researchers, and faculty members — built with Laravel and Filament. Content-first, minimal, and fully managed through an admin panel: no code changes needed to publish a publication, update a CV, or post news.
 
-## About Laravel
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![Filament](https://img.shields.io/badge/Filament-3.3-FDAE4B)
+![Tests](https://img.shields.io/badge/tests-116%20passing-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This platform represents a single academic's professional identity — biography, education, career history, research, publications, teaching, and more — as a fast, accessible, SEO-friendly public website, paired with a Filament-powered admin CMS for managing every piece of content without touching code.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The data model is built around a `Person` entity rather than hard-coded site settings, so while v1 targets one website per person, the architecture doesn't paint itself into a corner for a future multi-person/department version.
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Public site**
+- Home, About, Research, Publications, Teaching, Activities, News, CV, and Contact pages
+- Publication manager with structured, ordered authorship (not a single text blob), DOI/PDF/external links, and server-side type/year/search filtering
+- Research projects linked to publications, research interests, courses, awards, professional activities
+- Working contact form with spam protection (honeypot + rate limiting) and email notifications
+- Responsive, accessible (semantic landmarks, skip link, keyboard-navigable), and fast
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Admin CMS (Filament)**
+- Every content type manageable from the panel: profile, affiliations, education, experience, research, publications, projects, courses, awards, professional activities, news, media, site settings, and contact messages
+- Drag-to-reorder lists, structured author management with corresponding-author flags, image/file uploads normalized into a single media table
+- Dashboard with at-a-glance content counters
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**SEO & performance**
+- Canonical URLs, Open Graph/Twitter meta, schema.org structured data (`Person`, `ScholarlyArticle`, `NewsArticle`) built only from real content — never placeholder data
+- Dynamic `sitemap.xml` and `robots.txt`
+- Cached lookups for the site owner and settings, invalidated automatically on save
 
-## Agentic Development
+**Security**
+- File type/size-validated uploads, CORS-safe media serving, security response headers
+- Custom, database-independent error pages (a database outage won't cascade into a broken error page)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Tech Stack
+
+| Layer | Choice |
+|---|---|
+| Backend | Laravel 12 (PHP 8.4) |
+| Admin CMS | Filament 3.3 |
+| Database | MySQL 8 |
+| Frontend | Blade, Tailwind CSS 4, Alpine.js |
+| Storage | Laravel Filesystem (local disk by default; S3-ready) |
+
+No React/Vue/SPA framework — the public site is server-rendered by design.
+
+## Requirements
+
+- PHP 8.4 with the `mbstring`, `pdo_mysql`, `mysqli`, `bcmath`, `curl`, `zip`, `gd`, and `intl` extensions
+- Composer 2.x
+- MySQL 8
+- Node 20+ and npm
+
+## Getting Started
 
 ```bash
-composer require laravel/boost --dev
+# Clone and install dependencies
+git clone <your-repo-url>
+cd researcher-and-faculty-platform
+composer install
+npm install
 
-php artisan boost:install
+# Configure environment
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Edit `.env` and set your database credentials, then create the database and run migrations:
 
-## Contributing
+```bash
+mysql -u root -e "CREATE DATABASE researcher_platform CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+php artisan migrate
+php artisan storage:link
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Create your admin account:
 
-## Code of Conduct
+```bash
+php artisan make:filament-user
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Build frontend assets and start the dev server:
 
-## Security Vulnerabilities
+```bash
+npm run build
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Visit `http://localhost:8000` for the public site and `http://localhost:8000/admin` for the CMS. Fill in **Profile → Basic Information** first — every other content resource stays hidden until a profile exists.
+
+> Editing any Blade view that introduces new Tailwind classes requires an `npm run build` (or `npm run dev` while actively developing) before the styling will appear.
+
+## Running Tests
+
+Tests run against a dedicated MySQL database (kept separate from your development data):
+
+```bash
+mysql -u root -e "CREATE DATABASE researcher_platform_testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+php artisan test
+```
+
+116 tests cover admin CRUD flows, public page rendering, SEO output, the contact form, and access control.
+
+## Deployment
+
+An example Nginx server block is provided at [`deploy/nginx.conf.example`](deploy/nginx.conf.example). Before deploying:
+
+- Set `APP_ENV=production` and `APP_DEBUG=false`
+- Configure real SMTP credentials (`MAIL_MAILER` defaults to `log` locally)
+- Ensure `upload_max_filesize`/`post_max_size` in `php.ini` are at least 12M, matching the CMS's file upload limits
+- Run `php artisan config:cache route:cache view:cache` as part of your deploy step
+
+## Project Structure
+
+```text
+app/
+  Enums/            Publication types, statuses, affiliation types, etc.
+  Filament/          Admin panel resources, pages, and widgets
+  Http/Controllers/  Public-facing controllers
+  Models/            Eloquent models
+  Support/           Small framework-agnostic helpers (e.g. structured data)
+resources/views/     Blade templates for the public site
+deploy/              Production deployment references
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Licensed under the [MIT License](LICENSE).
