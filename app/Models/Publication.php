@@ -5,13 +5,20 @@ namespace App\Models;
 use App\Enums\ContentStatus;
 use App\Enums\PublicationType;
 use App\Models\Concerns\HasSlug;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Publication extends Model
 {
+    use HasFactory;
     use HasSlug;
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 
     protected $fillable = [
         'person_id',
@@ -76,6 +83,11 @@ class Publication extends Model
     public function scopePublished($query)
     {
         return $query->where('status', ContentStatus::Published);
+    }
+
+    public function authorNamesList(): string
+    {
+        return $this->authors->pluck('display_name')->join(', ', ' & ');
     }
 
     public function scopeFeatured($query)
