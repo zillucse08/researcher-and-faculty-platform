@@ -14,8 +14,8 @@
 
 <nav x-data="{ open: false }" aria-label="Primary" class="border-b border-neutral-200">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="{{ route('home') }}" class="text-lg font-medium tracking-tight text-neutral-900">
-            {{ $siteName }}
+        <a href="{{ route('home') }}" class="flex items-center">
+            <img src="{{ asset('assets/img/logo.png') }}" alt="{{ $siteName }}" class="h-8 w-auto">
         </a>
 
         <ul class="hidden gap-6 sm:flex">
