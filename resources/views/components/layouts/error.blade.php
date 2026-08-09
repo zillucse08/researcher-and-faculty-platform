@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Error' }} &middot; {{ config('app.name') }}</title>
+    <link rel="icon" href="{{ asset('assets/img/favicon.png') }}">
     @vite(['resources/css/app.css'])
 </head>
 <body class="flex h-full flex-col items-center justify-center bg-white px-6 text-neutral-900">
