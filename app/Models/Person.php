@@ -110,12 +110,17 @@ class Person extends Model
 
     /**
      * V1 targets a single academic owner. This returns that person without
-     * forcing every admin form to expose a person picker. Cached since it's
-     * looked up on nearly every public page request; PersonObserver clears
-     * the cache on any save/delete.
+     * forcing every admin form to expose a person picker. Only the id is
+     * cached (not the model itself -- caching whole Eloquent models via a
+     * persistent store like `database` serializes them with PHP's native
+     * serialize(), which can come back as __PHP_Incomplete_Class); the
+     * actual row is always fetched fresh by primary key. PersonObserver
+     * clears the cache on any save/delete.
      */
     public static function owner(): ?self
     {
-        return Cache::rememberForever('site.owner', fn () => static::query()->oldest('id')->first());
+        $id = Cache::rememberForever('site.owner.id', fn () => static::query()->oldest('id')->value('id'));
+
+        return $id ? static::find($id) : null;
     }
 }

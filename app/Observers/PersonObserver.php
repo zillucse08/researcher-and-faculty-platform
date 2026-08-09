@@ -9,11 +9,11 @@ class PersonObserver
 {
     public function saved(Person $person): void
     {
-        Cache::forget('site.owner');
+        Cache::forget('site.owner.id');
     }
 
     public function deleted(Person $person): void
     {
-        Cache::forget('site.owner');
+        Cache::forget('site.owner.id');
     }
 }

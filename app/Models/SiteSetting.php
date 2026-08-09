@@ -13,22 +13,28 @@ class SiteSetting extends Model
         'type',
     ];
 
+    /**
+     * Only the plain [value, type] pair is cached, not the Eloquent model
+     * itself -- see the note on Person::owner() for why caching whole
+     * models via a persistent store is unsafe.
+     */
     public static function get(string $key, mixed $default = null): mixed
     {
-        $setting = Cache::rememberForever(
-            "site_setting.{$key}",
-            fn () => static::query()->where('key', $key)->first()
-        );
+        $cached = Cache::rememberForever("site_setting.{$key}", function () use ($key) {
+            $setting = static::query()->where('key', $key)->first();
 
-        if (! $setting) {
+            return $setting ? ['value' => $setting->value, 'type' => $setting->type] : null;
+        });
+
+        if (! $cached) {
             return $default;
         }
 
-        return match ($setting->type) {
-            'boolean' => filter_var($setting->value, FILTER_VALIDATE_BOOLEAN),
-            'integer' => (int) $setting->value,
-            'json' => json_decode($setting->value, true),
-            default => $setting->value,
+        return match ($cached['type']) {
+            'boolean' => filter_var($cached['value'], FILTER_VALIDATE_BOOLEAN),
+            'integer' => (int) $cached['value'],
+            'json' => json_decode($cached['value'], true),
+            default => $cached['value'],
         };
     }
 
