@@ -2,9 +2,12 @@
 
 namespace App\Filament\Pages\Auth;
 
+use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Tabs\Tab;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Pages\Auth\EditProfile as BaseEditProfile;
 
 class EditProfile extends BaseEditProfile
@@ -27,6 +30,7 @@ class EditProfile extends BaseEditProfile
                                     ]),
                                 Tab::make('Password')
                                     ->schema([
+                                        $this->getCurrentPasswordFormComponent(),
                                         $this->getPasswordFormComponent(),
                                         $this->getPasswordConfirmationFormComponent(),
                                     ]),
@@ -37,5 +41,17 @@ class EditProfile extends BaseEditProfile
                     ->statePath('data'),
             ),
         ];
+    }
+
+    protected function getCurrentPasswordFormComponent(): Component
+    {
+        return TextInput::make('current_password')
+            ->label('Current password')
+            ->password()
+            ->revealable(filament()->arePasswordsRevealable())
+            ->currentPassword()
+            ->required()
+            ->visible(fn (Get $get): bool => filled($get('password')))
+            ->dehydrated(false);
     }
 }

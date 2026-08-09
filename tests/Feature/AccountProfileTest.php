@@ -34,7 +34,7 @@ class AccountProfileTest extends TestCase
         $this->assertSame('updated@example.test', $user->email);
     }
 
-    public function test_admin_can_change_their_password(): void
+    public function test_admin_can_change_their_password_with_correct_current_password(): void
     {
         $user = User::factory()->create(['password' => Hash::make('old-password-123')]);
         $this->actingAs($user);
@@ -43,6 +43,7 @@ class AccountProfileTest extends TestCase
             ->fillForm([
                 'name' => $user->name,
                 'email' => $user->email,
+                'current_password' => 'old-password-123',
                 'password' => 'brand-new-password-456',
                 'passwordConfirmation' => 'brand-new-password-456',
             ])
@@ -54,15 +55,52 @@ class AccountProfileTest extends TestCase
         $this->assertFalse(Hash::check('old-password-123', $user->password));
     }
 
-    public function test_password_confirmation_must_match(): void
+    public function test_changing_password_fails_with_wrong_current_password(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['password' => Hash::make('old-password-123')]);
         $this->actingAs($user);
 
         Livewire::test(EditProfile::class)
             ->fillForm([
                 'name' => $user->name,
                 'email' => $user->email,
+                'current_password' => 'totally-wrong-password',
+                'password' => 'brand-new-password-456',
+                'passwordConfirmation' => 'brand-new-password-456',
+            ])
+            ->call('save')
+            ->assertHasFormErrors(['current_password']);
+
+        $this->assertTrue(Hash::check('old-password-123', $user->refresh()->password));
+    }
+
+    public function test_changing_password_requires_current_password(): void
+    {
+        $user = User::factory()->create(['password' => Hash::make('old-password-123')]);
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => $user->name,
+                'email' => $user->email,
+                'current_password' => '',
+                'password' => 'brand-new-password-456',
+                'passwordConfirmation' => 'brand-new-password-456',
+            ])
+            ->call('save')
+            ->assertHasFormErrors(['current_password']);
+    }
+
+    public function test_password_confirmation_must_match(): void
+    {
+        $user = User::factory()->create(['password' => Hash::make('old-password-123')]);
+        $this->actingAs($user);
+
+        Livewire::test(EditProfile::class)
+            ->fillForm([
+                'name' => $user->name,
+                'email' => $user->email,
+                'current_password' => 'old-password-123',
                 'password' => 'brand-new-password-456',
                 'passwordConfirmation' => 'does-not-match',
             ])
