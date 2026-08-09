@@ -49,9 +49,18 @@ class EditProfile extends BaseEditProfile
             ->label('Current password')
             ->password()
             ->revealable(filament()->arePasswordsRevealable())
-            ->currentPassword()
-            ->required()
-            ->visible(fn (Get $get): bool => filled($get('password')))
+            ->currentPassword(fn (Get $get): bool => filled($get('password')))
+            ->required(fn (Get $get): bool => filled($get('password')))
+            ->dehydrated(false);
+    }
+
+    protected function getPasswordConfirmationFormComponent(): Component
+    {
+        return TextInput::make('passwordConfirmation')
+            ->label(__('filament-panels::pages/auth/edit-profile.form.password_confirmation.label'))
+            ->password()
+            ->revealable(filament()->arePasswordsRevealable())
+            ->required(fn (Get $get): bool => filled($get('password')))
             ->dehydrated(false);
     }
 }

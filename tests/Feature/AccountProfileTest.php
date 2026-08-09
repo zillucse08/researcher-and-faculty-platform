@@ -156,4 +156,14 @@ class AccountProfileTest extends TestCase
         // does not.
         $response->assertSee('fi-sidebar', false);
     }
+
+    public function test_all_three_password_fields_are_visible_up_front(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(EditProfile::class)
+            ->assertFormFieldIsVisible('current_password')
+            ->assertFormFieldIsVisible('password')
+            ->assertFormFieldIsVisible('passwordConfirmation');
+    }
 }
