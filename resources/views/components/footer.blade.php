@@ -50,9 +50,18 @@
                 </ul>
 
                 @if ($externalProfiles->isNotEmpty())
-                    <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                    <div class="mt-3 flex flex-wrap gap-2">
                         @foreach ($externalProfiles as $profile)
-                            <x-external-profile-link :profile="$profile" />
+                            <a
+                                href="{{ $profile->url }}"
+                                target="_blank"
+                                rel="noopener"
+                                title="{{ $profile->label ?: $profile->platform->getLabel() }}"
+                                class="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-white hover:bg-accent-hover"
+                            >
+                                <x-heroicon-o-link class="h-3.5 w-3.5" />
+                                <span class="sr-only">{{ $profile->label ?: $profile->platform->getLabel() }}</span>
+                            </a>
                         @endforeach
                     </div>
                 @endif
@@ -67,8 +76,12 @@
                 @endif
             </div>
 
-            <a href="#main-content" class="text-neutral-500 hover:text-accent">
-                Back to top &uarr;
+            <a
+                href="#main-content"
+                aria-label="Back to top"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 text-neutral-500 hover:border-accent hover:text-accent"
+            >
+                <x-heroicon-o-arrow-up class="h-4 w-4" />
             </a>
         </div>
     </div>

@@ -16,8 +16,12 @@ class ContactController extends Controller
 {
     public function index(): View
     {
+        $person = Person::owner();
+
         return view('contact', [
             'subjects' => ContactSubject::cases(),
+            'person' => $person,
+            'externalProfiles' => $person ? $person->externalProfiles()->visible()->ordered()->get() : collect(),
         ]);
     }
 

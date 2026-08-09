@@ -7,11 +7,11 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Restrained academic accent -- used sparingly for links, active nav
-       state, primary actions, and focus rings. Everything else stays
-       neutral black/white/gray by design. */
-    --color-accent: #1c3d5a;
-    --color-accent-hover: #163046;
+    /* Accent color -- matched to the reference design's blue, used for
+       links, active nav state, primary actions, and focus rings.
+       Everything else stays neutral black/white/gray by design. */
+    --color-accent: #2563eb;
+    --color-accent-hover: #1d4ed8;
 }
 
 [x-cloak] {
